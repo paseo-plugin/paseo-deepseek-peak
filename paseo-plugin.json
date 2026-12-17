@@ -1,0 +1,9 @@
+{
+  "id": "paseo-deepseek-peak",
+  "name": "DeepSeek peak pricing",
+  "description": "Shows in the composer whether DeepSeek is at peak or off-peak right now for the agent's model, with countdown and local peak/off-peak times — on direct routes and Oh My Pi aggregator routes like OpenCode Go alike.",
+  "media": ["assets/chip-peak.png", "assets/chip.png", "assets/details-peak.png"],
+  "requirements": {
+    "paseo": ">=0.18.0"
+  }
+}
