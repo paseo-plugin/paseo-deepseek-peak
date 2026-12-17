@@ -15,11 +15,11 @@ Requires Paseo 0.18.0 or later. There is nothing to configure: no account, token
 
 Settings → Plugins → DeepSeek peak pricing opens with the current direct-rate state, then one choice:
 
-- **Only when DeepSeek bills double** (default): the pill appears at peak only, so an absent pill means cheap.
+- **Only when DeepSeek bills double** (default): the pill appears while DeepSeek's clock is at peak on every route, so an absent pill means cheap on the DeepSeek clock.
 - **Always, red or green**: also shows the off-peak state and the next peak start.
 - **Never**: no pill.
 
-Settings also offers a UTC/local/both clock for window times, a model-selector checker, and a live list of DeepSeek agents on this host. Tapping the pill shows peak/off-peak times in your local time, who bills the model, both peak and off-peak prices (including cache-hit input), a copyable status line, and — in a draft — a rough estimate of the typed prompt's input cost on direct routes.
+Settings also offers a UTC/local/both clock for window times, a model-selector checker, and a live list of DeepSeek agents on this host. Tapping the pill shows peak/off-peak times in your local time, who bills the model, both peak and off-peak prices (including cache-hit input), and — in a draft — a rough estimate of the typed prompt's input cost on direct routes.
 
 ## Data and limits
 

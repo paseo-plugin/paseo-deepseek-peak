@@ -23,32 +23,28 @@ The pill shows DeepSeek's peak state and countdown on every route, with local pe
 
 Requires Paseo 0.18 or later.
 
-From this folder (the checkout this fork is developed in):
+```bash
+paseo plugin install github:agarwalbikram/paseo-deepseek-peak
+```
+
+From a local checkout instead:
 
 ```bash
 paseo plugin install /absolute/path/to/paseo-deepseek-peak   # first time only
 paseo plugin reload paseo-deepseek-peak                      # after every change
 ```
 
-From upstream releases:
-
-```bash
-paseo plugin install git:https://github.com/openso-de/paseo-deepseek-peak.git@v0.1.4
-```
-
-Once the plugin is listed in the registry, `paseo plugin add openso-de/paseo-deepseek-peak` works as well.
-
 ## Settings
 
 Settings → Plugins → DeepSeek peak pricing. The page opens with the current DeepSeek-direct state, then:
 
-- **Only when DeepSeek bills double** (default): red pill at peak on direct routes, so an absent pill means cheap.
+- **Only when DeepSeek bills double** (default): red pill while DeepSeek's clock is at peak, on direct and aggregator routes alike, so an absent pill means cheap on the DeepSeek clock.
 - **Always, red or green**: also shows the off-peak state and the next peak start.
 - **Never**: no pill or chip.
 
 The pill follows DeepSeek's peak clock on every route. Tap it for local peak/off-peak times and to see who bills that model; aggregator routes are billed by the aggregator, whose prices may differ from DeepSeek's card.
 
-The settings page also has a **Clock** choice (UTC, your local time, or both) for window times, a **selector checker** (type any `provider/model` to see its route, family and rates before you switch), and a **live list** of DeepSeek agents on this host with their current pill state. The details sheet can copy a one-line status summary, and in a draft composer it adds a rough input-cost estimate for the typed prompt (direct routes only, labelled rough). While a composer is mounted, the plugin toasts once when the DeepSeek clock flips between peak and off-peak.
+The settings page also has a **Time format** choice (UTC, your local time, or both) for window times, a live list of DeepSeek agents on this host, an OMP route reference, and a **selector checker** (type any `provider/model` to see its route, family and rates before you switch). In a draft composer, the details sheet adds a rough input-cost estimate for the typed prompt (direct routes only, labelled rough). While a composer is mounted, the plugin toasts once when the DeepSeek clock flips between peak and off-peak.
 
 ## How it works
 
@@ -58,7 +54,7 @@ Peak windows live in `shared/pricing.ts`, together with the route classifier (`c
 
 ## Development
 
-`git.openso.de/openso/paseo-deepseek-peak` is the source of truth; GitHub is a push mirror that follows `main` and the `v*` tags on every push.
+Source: [agarwalbikram/paseo-deepseek-peak](https://github.com/agarwalbikram/paseo-deepseek-peak).
 
 ```bash
 npm install
@@ -68,7 +64,7 @@ paseo plugin install /absolute/path/to/this/repo   # first time only
 paseo plugin reload paseo-deepseek-peak            # after every change
 ```
 
-Release: bump `version` in `package.json`, commit, tag `vX.Y.Z`, push the branch and the tag. A registry update needs a new submission with the new tag.
+Release: bump `version` in `package.json`, commit, tag `vX.Y.Z`, and push the branch and the tag.
 
 ## License
 
